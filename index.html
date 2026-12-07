@@ -219,16 +219,25 @@
 
   <div class="container my-5" id="sobre-mi">
     <div class="bg-body-tertiary p-5 rounded">
-      <div class="col-sm-14 py-1 mx-auto">
-        <h1 class="display-5 fw-normal">Sobre Mi</h1>
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center align-items-md-start">
-                    <p class="mb-3 mb-md-0 me-md-3">Desarrollador Backend.</p>
-                    <img loading="lazy" src="static/img/IMG20240125WA00062_160_160.jpg" 
-                         alt="Jamal Souki" class="rounded-circle" style="object-fit: cover; width: 150px; height: 150px;">
+      <div class="col-12 py-1 mx-auto">
+        <!-- Contenedor flex: textos a la izquierda, imagen a la derecha -->
+        <div class="d-flex flex-column-reverse flex-md-row justify-content-between align-items-center align-items-md-start">
+          
+          <!-- Bloque de textos (Izquierda) -->
+          <div class="text-center text-md-start mt-3 mt-md-0">
+            <h1 class="display-5 fw-normal">Sobre Mi</h1>
+            <p class="mb-3">Desarrollador Backend.</p>
+            <div class="typewriter">
+              <p class="mb-0">Hola, soy Jamal Souki.</p>
+            </div>
+          </div>
+
+          <!-- Imagen de perfil (Esquina superior derecha) -->
+          <img loading="lazy" src="static/img/IMG20240125WA00062_160_160.jpg" 
+              alt="Jamal Souki" class="rounded-circle ms-md-3" 
+              style="object-fit: cover; width: 150px; height: 150px; flex-shrink: 0;">
+              
         </div>
-      </div>
-      <div class="typewriter">
-        <p>Hola, soy Jamal Souki.</p>
       </div>
 
       <p>Tengo <span id="edad"></span> años de edad, actualmente ya culminé la carrera de Ingeniería en Informática. Mi pasión por la programación comenzó un año antes de ingresar a la universidad, cuando empecé a desarrollar en el lenguaje Pawn.</p>
