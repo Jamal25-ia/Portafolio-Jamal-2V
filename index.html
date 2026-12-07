@@ -21,11 +21,6 @@
     <!-- Bootstrap JavaScript desde CDN -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 
-    <!-- Incluir jQuery -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-
-
-
     <style>
       .btn-bd-primary {
         --bd-violet-bg: #712cf9;
@@ -1267,46 +1262,61 @@
 
 
 <!--                      css y script manejan expandir imagen                  -->
-<style>
-    .image-link:hover {
-        cursor: zoom-in;
-    }
-    /* Si necesitas sobrescribir el cursor de la imagen */
-    .image-link:hover img {
-        cursor: zoom-in !important;
-    }
-</style>
+<!-- Visor de imagen con zoom -->
+<div id="visorZoom" style="display:none; position:fixed; inset:0; z-index:2000; background:rgba(0,0,0,0.9); align-items:center; justify-content:center; flex-direction:column;">
+  <button type="button" onclick="cerrarVisorZoom()" style="position:fixed; top:16px; right:20px; z-index:2010; padding:8px 14px; border:none; border-radius:6px; background:#dc3545; color:#fff; cursor:pointer;">
+    Cerrar (ESC)
+  </button>
+  <div id="contenedorZoom" style="overflow:auto; max-width:92vw; max-height:85vh; display:flex; align-items:center; justify-content:center;">
+    <img id="imagenZoom" src="" alt="Vista ampliada" style="max-width:90vw; max-height:82vh; transition:transform 0.2s ease; cursor:zoom-in; transform:scale(1);">
+  </div>
+  <small style="color:#ccc; margin-top:8px;">Clic en la imagen para acercar/alejar o usa la rueda del ratón</small>
+</div>
 
 <script>
-    function openImageWindow(element) {
-        const imageUrl = $(element).find('img').attr('src');
-        const newWindow = window.open('', '_blank');
-        
-        newWindow.document.write(`
-            <html>
-            <head>
-                <title>Visor de imagen</title>
-                <style>
-                    body { margin: 0; display: flex; flex-direction: column; align-items: center; background: #111; }
-                    img { max-width: 100%; max-height: 90vh; margin: 20px; }
-                    .close-btn {
-                        padding: 10px 20px;
-                        background: #dc3545;
-                        color: white;
-                        border: none;
-                        border-radius: 5px;
-                        cursor: pointer;
-                        margin: 10px;
-                    }
-                </style>
-            </head>
-            <body>
-                <button class="close-btn" onclick="window.close()">Volver</button>
-                <img src="${imageUrl}">
-            </body>
-            </html>
-        `);
-    }
+  let escalaActual = 1;
+
+  function openImageWindow(element) {
+    const img = element?.querySelector('img');
+    if (!img) return;
+
+    const visor = document.getElementById('visorZoom');
+    const imgZoom = document.getElementById('imagenZoom');
+
+    escalaActual = 1;
+    imgZoom.src = img.getAttribute('src');
+    imgZoom.style.transform = 'scale(1)';
+    imgZoom.style.cursor = 'zoom-in';
+    visor.style.display = 'flex';
+  }
+
+  function cerrarVisorZoom() {
+    document.getElementById('visorZoom').style.display = 'none';
+  }
+
+  document.getElementById('imagenZoom').addEventListener('click', function (e) {
+    e.stopPropagation();
+    escalaActual = escalaActual === 1 ? 2 : 1;
+    this.style.transform = `scale(${escalaActual})`;
+    this.style.cursor = escalaActual > 1 ? 'zoom-out' : 'zoom-in';
+  });
+
+  document.getElementById('contenedorZoom').addEventListener('wheel', function (e) {
+    e.preventDefault();
+    const imgZoom = document.getElementById('imagenZoom');
+    const delta = e.deltaY < 0 ? 0.25 : -0.25;
+    escalaActual = Math.min(4, Math.max(1, +(escalaActual + delta).toFixed(2)));
+    imgZoom.style.transform = `scale(${escalaActual})`;
+    imgZoom.style.cursor = escalaActual > 1 ? 'zoom-out' : 'zoom-in';
+  }, { passive: false });
+
+  document.getElementById('visorZoom').addEventListener('click', function (e) {
+    if (e.target === this) cerrarVisorZoom();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') cerrarVisorZoom();
+  });
 </script>
 
 <!--            MODALES DE PROYECTOS    FIN     -->
