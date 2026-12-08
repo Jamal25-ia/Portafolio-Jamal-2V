@@ -1,0 +1,61 @@
+    .bg-celeste {
+      background-color: #147de0; /* Color azul celeste */
+    }
+    .bg-celeste a {
+      text-decoration: none; /* Quitar subrayado de enlaces */
+      color: inherit; /* Mantener el color del texto */
+    }
+    .bg-celeste a:hover {
+      text-decoration: none; /* Asegurarse que el subrayado no aparezca al pasar el ratón */
+    }
+    .fixed-size-img {
+      width: 400px; /*ancho fija */
+      height: 300px; /* altura fija */
+      object-fit: cover; /* Asegura que la imagen cubra el área sin distorsión */
+      border: 2px; /* Borde de 2px*/
+      border-radius: 5px; /* Bordes redondeados */
+    }
+    .fixed-size-Video {
+      width: 100%; 
+      height: 100%; 
+      object-fit: cover;
+      border: 2px; /* Borde de 2px*/
+      border-radius: 5px; /* Bordes redondeados */
+    }
+
+
+    /* Hace que aparesca + al pasar mouse encima */
+    .project-link {
+      position: relative;
+      display: inline-block;
+    }
+    
+    .project-link::before {
+      content: "+";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -100%);
+      font-size: 4em;
+      color: rgba(255, 255, 255, 0); /* Transparente por defecto */
+      background-color: rgba(0, 0, 0, 0); /* Transparente por defecto */
+      border-radius: 50%;
+      width: 100px;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.3s, background-color 0.3s;
+      pointer-events: none;
+    }
+    
+    .project-link:hover::before {
+      color: rgba(255, 255, 255, 1); /* Aparece al hacer hover */
+      background-color: rgba(0, 0, 0, 0.6); /* Fondo del círculo */
+    }
+
+    /* Estilo personalizado para hacer el select más grande */
+    .custom-select-lg {
+        height: calc(2.2rem + 1px); /* Ajustar la altura según sea necesario */
+        font-size: 1.25rem; /* Tamaño de fuente más grande */
+    }
