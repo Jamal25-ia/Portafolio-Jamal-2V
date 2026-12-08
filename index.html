@@ -1263,59 +1263,138 @@
 
 <!--                      css y script manejan expandir imagen                  -->
 <!-- Visor de imagen con zoom -->
-<div id="visorZoom" style="display:none; position:fixed; inset:0; z-index:2000; background:rgba(0,0,0,0.9); align-items:center; justify-content:center; flex-direction:column;">
-  <button type="button" onclick="cerrarVisorZoom()" style="position:fixed; top:16px; right:20px; z-index:2010; padding:8px 14px; border:none; border-radius:6px; background:#dc3545; color:#fff; cursor:pointer;">
-    Cerrar (ESC)
-  </button>
-  <div id="contenedorZoom" style="overflow:auto; max-width:92vw; max-height:85vh; display:flex; align-items:center; justify-content:center;">
-    <img id="imagenZoom" src="" alt="Vista ampliada" style="max-width:90vw; max-height:82vh; transition:transform 0.2s ease; cursor:zoom-in; transform:scale(1);">
+<!-- Visor de imagen mejorado -->
+<div id="visorZoom" style="display:none; position:fixed; inset:0; z-index:2000; background:rgba(0,0,0,0.92); flex-direction:column; align-items:center; justify-content:center; padding:16px;">
+  <!-- Barra superior de controles -->
+  <div style="display:flex; gap:8px; align-items:center; margin-bottom:10px; z-index:2010; flex-wrap:wrap; justify-content:center;">
+    <button type="button" onclick="ajustarZoom(-25)" style="padding:6px 12px; border:none; border-radius:6px; background:#343a40; color:#fff; cursor:pointer;">-</button>
+    <span id="textoZoom" style="color:#fff; min-width:54px; text-align:center; font-family:sans-serif;">100%</span>
+    <button type="button" onclick="ajustarZoom(25)" style="padding:6px 12px; border:none; border-radius:6px; background:#343a40; color:#fff; cursor:pointer;">+</button>
+    <button type="button" onclick="resetZoom()" style="padding:6px 12px; border:none; border-radius:6px; background:#495057; color:#fff; cursor:pointer;">Restablecer</button>
+    <button type="button" onclick="cerrarVisorZoom()" style="padding:6px 14px; border:none; border-radius:6px; background:#dc3545; color:#fff; cursor:pointer;">Cerrar (ESC)</button>
   </div>
-  <small style="color:#ccc; margin-top:8px;">Clic en la imagen para acercar/alejar o usa la rueda del ratón</small>
+
+  <!-- Área desplazable -->
+  <div id="contenedorZoom" style="overflow:auto; width:94vw; height:82vh; border-radius:8px; background:rgba(20,20,20,0.6); position:relative;">
+    <div style="min-width:100%; min-height:100%; display:flex; align-items:center; justify-content:center; padding:24px; box-sizing:border-box;">
+      <img id="imagenZoom" src="" alt="Vista ampliada" draggable="false" style="width:auto; max-width:100%; max-height:76vh; object-fit:contain; transition:width 0.15s ease, max-width 0.15s ease, max-height 0.15s ease; cursor:grab; user-select:none;">
+    </div>
+  </div>
+
+  <small style="color:#ccc; margin-top:8px; text-align:center;">
+    Rueda del ratón para zoom · Arrastra para moverte · Doble clic para acercar/restablecer
+  </small>
 </div>
 
 <script>
-  let escalaActual = 1;
+  let zoomPct = 100;
+  let baseWidth = 0;
+  let estaArrastrando = false;
+  let inicioX = 0, inicioY = 0, scrollInicioX = 0, scrollInicioY = 0;
+
+  const visor = document.getElementById('visorZoom');
+  const contenedor = document.getElementById('contenedorZoom');
+  const imgZoom = document.getElementById('imagenZoom');
+  const textoZoom = document.getElementById('textoZoom');
+
+  function aplicarZoom(nuevoPct) {
+    zoomPct = Math.min(300, Math.max(100, nuevoPct));
+    textoZoom.textContent = `${zoomPct}%`;
+
+    if (zoomPct === 100) {
+      imgZoom.style.width = 'auto';
+      imgZoom.style.maxWidth = '100%';
+      imgZoom.style.maxHeight = '76vh';
+    } else {
+      if (!baseWidth) {
+        baseWidth = imgZoom.getBoundingClientRect().width;
+      }
+      imgZoom.style.maxWidth = 'none';
+      imgZoom.style.maxHeight = 'none';
+      imgZoom.style.width = `${Math.round((baseWidth * zoomPct) / 100)}px`;
+    }
+  }
+
+  function ajustarZoom(delta) {
+    aplicarZoom(zoomPct + delta);
+  }
+
+  function resetZoom() {
+    aplicarZoom(100);
+    contenedor.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+  }
 
   function openImageWindow(element) {
     const img = element?.querySelector('img');
     if (!img) return;
 
-    const visor = document.getElementById('visorZoom');
-    const imgZoom = document.getElementById('imagenZoom');
-
-    escalaActual = 1;
+    baseWidth = 0;
+    zoomPct = 100;
+    imgZoom.style.width = 'auto';
+    imgZoom.style.maxWidth = '100%';
+    imgZoom.style.maxHeight = '76vh';
+    textoZoom.textContent = '100%';
     imgZoom.src = img.getAttribute('src');
-    imgZoom.style.transform = 'scale(1)';
-    imgZoom.style.cursor = 'zoom-in';
+
     visor.style.display = 'flex';
+    contenedor.scrollTop = 0;
+    contenedor.scrollLeft = 0;
   }
 
   function cerrarVisorZoom() {
-    document.getElementById('visorZoom').style.display = 'none';
+    visor.style.display = 'none';
   }
 
-  document.getElementById('imagenZoom').addEventListener('click', function (e) {
-    e.stopPropagation();
-    escalaActual = escalaActual === 1 ? 2 : 1;
-    this.style.transform = `scale(${escalaActual})`;
-    this.style.cursor = escalaActual > 1 ? 'zoom-out' : 'zoom-in';
+  // Doble clic: alterna entre 100% y 200%
+  imgZoom.addEventListener('dblclick', function () {
+    if (zoomPct === 100) {
+      aplicarZoom(200);
+    } else {
+      resetZoom();
+    }
   });
 
-  document.getElementById('contenedorZoom').addEventListener('wheel', function (e) {
+  // Rueda del ratón para hacer zoom
+  contenedor.addEventListener('wheel', function (e) {
     e.preventDefault();
-    const imgZoom = document.getElementById('imagenZoom');
-    const delta = e.deltaY < 0 ? 0.25 : -0.25;
-    escalaActual = Math.min(4, Math.max(1, +(escalaActual + delta).toFixed(2)));
-    imgZoom.style.transform = `scale(${escalaActual})`;
-    imgZoom.style.cursor = escalaActual > 1 ? 'zoom-out' : 'zoom-in';
+    const paso = e.deltaY < 0 ? 25 : -25;
+    aplicarZoom(zoomPct + paso);
   }, { passive: false });
 
-  document.getElementById('visorZoom').addEventListener('click', function (e) {
-    if (e.target === this) cerrarVisorZoom();
+  // Arrastrar con el mouse para desplazarse por la imagen ampliada
+  contenedor.addEventListener('mousedown', function (e) {
+    if (e.button !== 0) return;
+    estaArrastrando = true;
+    imgZoom.style.cursor = 'grabbing';
+    inicioX = e.pageX - contenedor.offsetLeft;
+    inicioY = e.pageY - contenedor.offsetTop;
+    scrollInicioX = contenedor.scrollLeft;
+    scrollInicioY = contenedor.scrollTop;
+  });
+
+  document.addEventListener('mouseup', function () {
+    estaArrastrando = false;
+    imgZoom.style.cursor = 'grab';
+  });
+
+  contenedor.addEventListener('mousemove', function (e) {
+    if (!estaArrastrando) return;
+    e.preventDefault();
+    const x = e.pageX - contenedor.offsetLeft;
+    const y = e.pageY - contenedor.offsetTop;
+    contenedor.scrollLeft = scrollInicioX - (x - inicioX);
+    contenedor.scrollTop = scrollInicioY - (y - inicioY);
+  });
+
+  // Cerrar con fondo oscuro o tecla ESC
+  visor.addEventListener('click', function (e) {
+    if (e.target === visor) cerrarVisorZoom();
   });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') cerrarVisorZoom();
+    if (e.key === 'Escape' && visor.style.display === 'flex') {
+      cerrarVisorZoom();
+    }
   });
 </script>
 
