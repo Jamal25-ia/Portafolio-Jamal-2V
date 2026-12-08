@@ -60,7 +60,7 @@ window.addEventListener('DOMContentLoaded', () => {
                 <div class="card-body d-flex flex-column align-items-center">
                     <img src="static/Habilidades/${skill.image}"
                          alt="${skill.name}"
-                         class="mb-2" loading="lazy"
+                         class="mb-2"
                          style="height: 48px; width: 48px; object-fit: contain;"
                          onerror="this.src='static/Habilidades/default.png'">
                     <h6 class="mb-1">${skill.name}</h6>
