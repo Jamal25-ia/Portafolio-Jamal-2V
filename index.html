@@ -176,39 +176,7 @@
 
 
   <!--                  Sobre Mi                -->
-<style>
-  .typewriter p {
-    display: inline-block;
-    overflow: hidden;
-    border-right: .15em solid black; /* El cursor */
-    white-space: nowrap;
-    margin: 0 auto;
-    letter-spacing: .15em;
-    color: black; /* Color del texto cambiado a negro */
-    animation: typing 2s steps(22, end), blink-caret .75s step-end infinite; /* Ajustar pasos según la longitud del texto (22)*/
-    max-width: 100%; /* Asegurar que el texto permanezca dentro del contenedor */
-    box-sizing: border-box; /* Incluir padding/border en el ancho total del elemento */
-    font-size: 16px; /* Tamaño del texto cambiado a normal (16px es el valor por defecto en muchos navegadores) */
-  }
-
-  @keyframes typing {
-    from { width: 0; }
-    to { width: 22ch; } /* Ajustar el ancho del texto a la longitud del contenido */
-  }
-
-  @keyframes blink-caret {
-    from, to { border-color: transparent; }
-    50% { border-color: black; }
-  }
-
-  /* Ajustes para dispositivos móviles */
-  @media (max-width: 600px) {
-    .typewriter p {
-      font-size: 14px; /* Ajustar el tamaño del texto para dispositivos móviles si es necesario */
-      animation: typing 2.5s steps(22, end), blink-caret .75s step-end infinite; /* Ajustar la duración de la animación */
-    }
-  }
-</style>
+<link rel="stylesheet" href="static/tipewriter.css">
 
 
 
