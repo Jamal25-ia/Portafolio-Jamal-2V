@@ -13,7 +13,8 @@ window.addEventListener('DOMContentLoaded', () => {
         { name: "PySide2",   image: "pyside2.png" },
         { name: "Tkinter",   image: "tkinter.png" },
         { name: "Godot",     image: "godot.png" },
-        { name: "Flutter",   image: "flutter.webp" }
+        { name: "Flutter",   image: "flutter.webp" },
+        { name: "Arduino",   image: "arduino-svgrepo-com.png" }
     ];
 
     // Mapeo de etiquetas → nombre de habilidad
@@ -31,7 +32,8 @@ window.addEventListener('DOMContentLoaded', () => {
         pyside2: "PySide2",
         tkinter: "Tkinter",
         godot: "Godot",
-        flutter: "Flutter"
+        flutter: "Flutter",
+        arduino: "Arduino"
     };
 
     // Contar proyectos
